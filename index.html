@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Secure Login</title>
+<style>
+  :root{font-family:Inter,system-ui,Arial,sans-serif}
+  body{margin:0;background:#f5f7fb;display:grid;place-items:center;height:100vh}
+  .card{background:#fff;padding:28px;border-radius:12px;box-shadow:0 6px 20px rgba(20,30,50,0.08);width:360px;text-align:center}
+  h1{margin:0 0 12px;font-size:20px}
+  label{display:block;margin:10px 0 6px;font-size:13px;color:#333;text-align:left}
+  input{width:100%;padding:10px;border-radius:8px;border:1px solid #dfe6f0;font-size:14px}
+  button{margin-top:16px;width:100%;padding:10px;border-radius:8px;border:0;background:#0b63ff;color:#fff;font-weight:600;cursor:pointer}
+  .error{color:#a33;margin-top:10px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+
+<div class="card" id="loginCard">
+  <h1>LOGIN</h1>
+  <label for="user">Username</label>
+  <input id="user" autocomplete="username" />
+  <label for="pass">Password</label>
+  <input id="pass" type="password" autocomplete="current-password" />
+  <button id="loginBtn">PROCEED</button>
+  <div class="error" id="err">Incorrect username or password.</div>
+</div>
+
+<script>
+/* Demo credentials — client-side only */
+const allowed = {
+  "J-01": "J-01",
+  "5623": "5623"
+};
+
+const AUTH_KEY = 'demo_auth_user';
+const REDIRECT_URL = "https://sites.google.com/view/rcsomanual25/login/table-of-contents?authuser=0";
+
+// If already logged in, redirect immediately
+if (sessionStorage.getItem(AUTH_KEY)) {
+  window.location.href = REDIRECT_URL;
+}
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  const user = document.getElementById('user').value.trim();
+  const pass = document.getElementById('pass').value;
+  const err = document.getElementById('err');
+
+  if(!user || !pass){
+    err.textContent = 'Enter both username and password.';
+    err.style.display = 'block';
+    return;
+  }
+
+  if(allowed[user] && allowed[user] === pass){
+    sessionStorage.setItem(AUTH_KEY, user);
+    err.style.display = 'none';
+    
+    // Redirect immediately
+    window.location.href = REDIRECT_URL;
+
+    // Fallback: open in new tab if redirect fails
+    setTimeout(() => window.open(REDIRECT_URL, "_blank"), 500);
+  } else {
+    err.textContent = 'Incorrect username or password.';
+    err.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>
